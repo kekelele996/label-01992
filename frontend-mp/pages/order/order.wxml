@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 日期选择 -->
+  <view class="date-picker card">
+    <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+      <view class="picker-content">
+        <text class="picker-label">选择日期</text>
+        <text class="picker-value">{{selectedDate}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-header">
+        <view class="order-user">{{item.userName}}</view>
+        <view class="order-meal">
+          {{item.mealType === 1 ? '🌅 早餐' : item.mealType === 2 ? '☀️ 午餐' : '🌙 晚餐'}}
+        </view>
+        <view class="order-status tag {{item.status === 0 ? 'tag-warning' : item.status === 1 ? 'tag-primary' : 'tag-success'}}">
+          {{item.status === 0 ? '待确认' : item.status === 1 ? '已确认' : '已完成'}}
+        </view>
+      </view>
+
+      <view class="order-dishes">
+        <view class="dish-tag" wx:for="{{orderItems[item.id]}}" wx:for-item="dish" wx:key="id">
+          {{dish.dishName}}
+        </view>
+      </view>
+
+      <view class="order-actions" wx:if="{{isOwner && item.status < 2}}">
+        <button 
+          class="action-btn confirm" 
+          wx:if="{{item.status === 0}}"
+          bindtap="confirmOrder" 
+          data-id="{{item.id}}"
+        >确认</button>
+        <button 
+          class="action-btn complete" 
+          wx:if="{{item.status === 1}}"
+          bindtap="completeOrder" 
+          data-id="{{item.id}}"
+        >完成</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{orders.length === 0}}">
+    <text class="empty-text">当天暂无点餐记录</text>
+  </view>
+</view>

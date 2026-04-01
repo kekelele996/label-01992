@@ -1,0 +1,75 @@
+-- 设置字符集
+SET NAMES utf8mb4;
+SET CHARACTER SET utf8mb4;
+
+-- 用户表
+CREATE TABLE IF NOT EXISTS `user` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `phone` VARCHAR(20) NOT NULL UNIQUE COMMENT '手机号',
+    `nickname` VARCHAR(50) NOT NULL COMMENT '昵称',
+    `avatar` VARCHAR(255) DEFAULT '' COMMENT '头像',
+    `role` TINYINT DEFAULT 0 COMMENT '角色：0-家人，1-主人',
+    `family_id` BIGINT DEFAULT 0 COMMENT '家庭ID',
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- 家庭表
+CREATE TABLE IF NOT EXISTS `family` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `name` VARCHAR(50) NOT NULL COMMENT '家庭名称',
+    `owner_id` BIGINT NOT NULL COMMENT '主人ID',
+    `invite_code` VARCHAR(10) NOT NULL UNIQUE COMMENT '邀请码',
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='家庭表';
+
+-- 菜品表
+CREATE TABLE IF NOT EXISTS `dish` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `family_id` BIGINT NOT NULL COMMENT '家庭ID',
+    `name` VARCHAR(50) NOT NULL COMMENT '菜名',
+    `image` VARCHAR(255) DEFAULT '' COMMENT '图片',
+    `category` VARCHAR(20) DEFAULT '家常菜' COMMENT '分类',
+    `description` VARCHAR(255) DEFAULT '' COMMENT '描述',
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX `idx_family_id` (`family_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='菜品表';
+
+-- 点餐记录表
+CREATE TABLE IF NOT EXISTS `order_record` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `family_id` BIGINT NOT NULL COMMENT '家庭ID',
+    `user_id` BIGINT NOT NULL COMMENT '点餐人ID',
+    `meal_date` DATE NOT NULL COMMENT '用餐日期',
+    `meal_type` TINYINT NOT NULL COMMENT '餐次：1-早餐，2-午餐，3-晚餐',
+    `status` TINYINT DEFAULT 0 COMMENT '状态：0-待确认，1-已确认，2-已完成',
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX `idx_family_date` (`family_id`, `meal_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='点餐记录表';
+
+-- 点餐明细表
+CREATE TABLE IF NOT EXISTS `order_item` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `order_id` BIGINT NOT NULL COMMENT '点餐记录ID',
+    `dish_id` BIGINT NOT NULL COMMENT '菜品ID',
+    `dish_name` VARCHAR(50) NOT NULL COMMENT '菜名',
+    `quantity` INT DEFAULT 1 COMMENT '数量',
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_order_id` (`order_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='点餐明细表';
+
+-- 心愿菜品表
+CREATE TABLE IF NOT EXISTS `wish_dish` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `family_id` BIGINT NOT NULL COMMENT '家庭ID',
+    `user_id` BIGINT NOT NULL COMMENT '提交人ID',
+    `name` VARCHAR(50) NOT NULL COMMENT '菜名',
+    `reason` VARCHAR(255) DEFAULT '' COMMENT '想吃理由',
+    `status` TINYINT DEFAULT 0 COMMENT '状态：0-待处理，1-已添加，2-已拒绝',
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX `idx_family_id` (`family_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='心愿菜品表';

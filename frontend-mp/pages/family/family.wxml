@@ -1,0 +1,78 @@
+<view class="container">
+  <!-- 已有家庭 -->
+  <block wx:if="{{familyInfo}}">
+    <view class="family-card card">
+      <view class="family-header">
+        <view class="family-icon">🏠</view>
+        <view class="family-name">{{familyInfo.name}}</view>
+      </view>
+      <view class="invite-code" bindtap="copyInviteCode">
+        <text class="code-label">邀请码</text>
+        <text class="code-value">{{familyInfo.inviteCode}}</text>
+        <text class="code-copy">复制</text>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">家庭成员 ({{members.length}}人)</view>
+      <view class="member-list">
+        <view class="member-item" wx:for="{{members}}" wx:key="id">
+          <view class="member-avatar">{{item.nickname[0]}}</view>
+          <view class="member-info">
+            <view class="member-name">{{item.nickname}}</view>
+            <view class="member-phone">{{item.phone}}</view>
+          </view>
+          <view class="member-role tag {{item.role === 1 ? 'tag-primary' : 'tag-success'}}">
+            {{item.role === 1 ? '主人' : '家人'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 未加入家庭 -->
+  <block wx:else>
+    <view class="welcome-card card">
+      <view class="welcome-icon">👨‍👩‍👧‍👦</view>
+      <view class="welcome-title">欢迎使用家庭点餐</view>
+      <view class="welcome-desc">创建或加入一个家庭，开始一起点餐吧</view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="btn-primary large" bindtap="showCreate">创建家庭</button>
+      <button class="btn-secondary large" bindtap="showJoin">加入家庭</button>
+    </view>
+  </block>
+
+  <!-- 创建家庭弹窗 -->
+  <view class="modal-mask" wx:if="{{showCreateModal}}" bindtap="hideModal"></view>
+  <view class="modal" wx:if="{{showCreateModal}}">
+    <view class="modal-title">创建家庭</view>
+    <view class="modal-content">
+      <view class="form-item">
+        <text class="form-label">家庭名称</text>
+        <input class="input" placeholder="如：温馨之家" value="{{familyName}}" bindinput="inputFamilyName" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-secondary" bindtap="hideModal">取消</button>
+      <button class="btn-primary" bindtap="createFamily">创建</button>
+    </view>
+  </view>
+
+  <!-- 加入家庭弹窗 -->
+  <view class="modal-mask" wx:if="{{showJoinModal}}" bindtap="hideModal"></view>
+  <view class="modal" wx:if="{{showJoinModal}}">
+    <view class="modal-title">加入家庭</view>
+    <view class="modal-content">
+      <view class="form-item">
+        <text class="form-label">邀请码</text>
+        <input class="input" placeholder="请输入6位邀请码" maxlength="6" value="{{inviteCode}}" bindinput="inputInviteCode" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-secondary" bindtap="hideModal">取消</button>
+      <button class="btn-primary" bindtap="joinFamily">加入</button>
+    </view>
+  </view>
+</view>

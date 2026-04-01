@@ -1,0 +1,95 @@
+<view class="container">
+
+  <!-- 未登录提示 -->
+  <view class="tip-card card" wx:if="{{!hasLogin}}">
+    <text class="tip-text">请先登录后使用点餐功能</text>
+    <button class="btn-primary btn-small" bindtap="goLogin">去登录</button>
+  </view>
+
+  <!-- 未加入家庭提示 -->
+  <view class="tip-card card" wx:elif="{{!hasFamily}}">
+    <text class="tip-text">请先创建或加入一个家庭</text>
+    <button class="btn-primary btn-small" bindtap="goFamily">去设置</button>
+  </view>
+
+  <!-- 已登录且有家庭 -->
+  <block wx:else>
+    <!-- 顶部家庭信息 -->
+    <view class="header">
+      <view class="family-name">{{familyInfo.name}}</view>
+      <view class="family-code">邀请码: {{familyInfo.inviteCode}}</view>
+    </view>
+
+    <!-- 餐次选择 -->
+    <view class="meal-tabs card">
+      <view
+        class="meal-tab {{currentMealType === item.type ? 'active' : ''}}"
+        wx:for="{{mealTypes}}"
+        wx:key="type"
+        bindtap="switchMealType"
+        data-type="{{item.type}}"
+      >
+        <text class="meal-icon">{{item.icon}}</text>
+        <text class="meal-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 菜品选择 -->
+    <view class="section card">
+      <view class="section-title">选择菜品</view>
+      <view class="dish-grid" wx:if="{{dishes.length > 0}}">
+        <view
+          class="dish-item {{selectedMap[item.id] ? 'selected' : ''}}"
+          wx:for="{{dishes}}"
+          wx:key="id"
+          bindtap="toggleDish"
+          data-id="{{item.id}}"
+        >
+          <view class="dish-info">
+            <view class="dish-name">{{item.name}}</view>
+            <view class="dish-category">{{item.category}}</view>
+          </view>
+          <view class="dish-check" wx:if="{{selectedMap[item.id]}}">✓</view>
+          <view class="dish-uncheck" wx:else></view>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <text class="empty-text">暂无菜品，请先在菜单页添加</text>
+      </view>
+    </view>
+
+    <!-- 今日点餐情况 -->
+    <view class="section card" wx:if="{{todayOrders.length > 0}}">
+      <view class="section-title">
+        <text>今日点餐</text>
+        <text class="view-all" bindtap="goToOrder">查看全部 ›</text>
+      </view>
+      <view class="order-list">
+        <view class="order-item" wx:for="{{todayOrders}}" wx:key="id">
+          <view class="order-info">
+            <view class="order-user">{{item.userName}}</view>
+            <view class="order-meal">
+              {{item.mealType === 1 ? '🌅早餐' : item.mealType === 2 ? '☀️午餐' : '🌙晚餐'}}
+            </view>
+          </view>
+          <view class="order-dishes-inline">
+            <text class="dish-inline-tag" wx:for="{{orderItems[item.id]}}" wx:for-item="dish" wx:key="id">{{dish.dishName}}</text>
+          </view>
+          <view class="order-status tag {{item.status === 0 ? 'tag-warning' : item.status === 1 ? 'tag-primary' : 'tag-success'}}">
+            {{item.status === 0 ? '待确认' : item.status === 1 ? '已确认' : '已完成'}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提交栏 -->
+    <view class="submit-bar" wx:if="{{dishes.length > 0}}">
+      <view class="selected-count">已选 <text class="count-num">{{selectedDishes.length}}</text> 道菜</view>
+      <button style="margin: 0;"
+        class="btn-submit {{selectedDishes.length === 0 ? 'disabled' : ''}}"
+        bindtap="submitOrder"
+        disabled="{{submitting}}"
+      >{{submitting ? '提交中...' : '确认点餐'}}</button>
+    </view>
+  </block>
+</view>

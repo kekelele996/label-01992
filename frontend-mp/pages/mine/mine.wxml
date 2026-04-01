@@ -1,0 +1,73 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-card card" wx:if="{{userInfo}}">
+    <view class="user-avatar">
+      <text>{{userInfo.nickname[0]}}</text>
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.nickname}}</view>
+      <view class="user-role tag {{userInfo.role === 1 ? 'tag-primary' : 'tag-success'}}">
+        {{userInfo.role === 1 ? '主人' : '家人'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录 -->
+  <view class="login-card card" wx:else bindtap="showLogin">
+    <view class="login-icon">👤</view>
+    <view class="login-text">点击登录</view>
+  </view>
+
+  <!-- 家庭信息 -->
+  <view class="section card" wx:if="{{userInfo}}">
+    <view class="section-title">家庭信息</view>
+    <view class="family-info" wx:if="{{familyInfo}}" bindtap="goToFamily">
+      <view class="family-name">{{familyInfo.name}}</view>
+      <view class="family-code">邀请码: {{familyInfo.inviteCode}}</view>
+      <view class="arrow">›</view>
+    </view>
+    <view class="no-family" wx:else bindtap="goToFamily">
+      <text>还没有加入家庭</text>
+      <button class="btn-primary small">创建/加入</button>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="section card" wx:if="{{userInfo && familyInfo}}">
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToOrder">
+        <text class="menu-icon">📋</text>
+        <text class="menu-text">点餐记录</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" wx:if="{{userInfo}}" bindtap="logout">
+    退出登录
+  </view>
+
+  <!-- 登录弹窗 -->
+  <view class="modal-mask" wx:if="{{showLoginModal}}" bindtap="hideModal"></view>
+  <view class="modal" wx:if="{{showLoginModal}}">
+    <view class="modal-title">手机号登录</view>
+    <view class="modal-content">
+      <view class="form-item">
+        <input 
+          class="input" 
+          type="number" 
+          maxlength="11"
+          placeholder="请输入手机号" 
+          value="{{phone}}" 
+          bindinput="inputPhone" 
+        />
+      </view>
+      <view class="login-hint">首次登录将自动注册</view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-secondary" bindtap="hideModal">取消</button>
+      <button class="btn-primary" bindtap="login">登录</button>
+    </view>
+  </view>
+</view>

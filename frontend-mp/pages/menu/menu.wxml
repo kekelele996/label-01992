@@ -1,0 +1,75 @@
+<view class="container">
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x>
+    <view class="category-list">
+      <view 
+        class="category-item {{currentCategory === item ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="*this"
+        bindtap="switchCategory"
+        data-category="{{item}}"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 菜品列表 -->
+  <view class="dish-list">
+    <block wx:for="{{dishes}}" wx:key="id">
+      <view class="dish-card" wx:if="{{currentCategory === '全部' || item.category === currentCategory}}">
+        <view class="dish-info">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-meta">
+            <text class="dish-category tag tag-primary">{{item.category}}</text>
+            <text class="dish-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          </view>
+        </view>
+        <view class="dish-actions" wx:if="{{isOwner}}">
+          <view class="action-btn delete" bindtap="deleteDish" data-id="{{item.id}}" data-name="{{item.name}}">删除</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{dishes.length === 0}}">
+    <text class="empty-text">暂无菜品</text>
+    <button class="btn-primary" wx:if="{{isOwner}}" bindtap="showAdd">添加菜品</button>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" wx:if="{{isOwner && dishes.length > 0}}" bindtap="showAdd">
+    <text>+</text>
+  </view>
+
+  <!-- 添加弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddModal}}" bindtap="hideModal"></view>
+  <view class="modal" wx:if="{{showAddModal}}">
+    <view class="modal-title">添加菜品</view>
+    <view class="modal-content">
+      <view class="form-item">
+        <text class="form-label">菜名</text>
+        <input class="input" placeholder="请输入菜名" value="{{newDish.name}}" bindinput="inputName" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">分类</text>
+        <view class="category-select">
+          <view 
+            class="select-item {{newDish.category === item ? 'active' : ''}}"
+            wx:for="{{['荤菜', '素菜', '家常菜']}}"
+            wx:key="*this"
+            bindtap="selectCategory"
+            data-category="{{item}}"
+          >{{item}}</view>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">描述</text>
+        <input class="input" placeholder="请输入描述（选填）" value="{{newDish.description}}" bindinput="inputDesc" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-secondary" bindtap="hideModal">取消</button>
+      <button class="btn-primary" bindtap="addDish">确定</button>
+    </view>
+  </view>
+</view>

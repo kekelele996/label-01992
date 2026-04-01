@@ -1,0 +1,258 @@
+/* Wish Page Styles */
+
+.container {
+  padding: 30rpx;
+  padding-bottom: 200rpx;
+}
+
+/* Wish Card */
+.wish-card {
+  background-color: var(--white);
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 30rpx;
+  box-shadow: var(--card-shadow);
+  border: 1rpx solid rgba(232, 93, 4, 0.05);
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.wish-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 32rpx;
+  width: 80rpx;
+  height: 12rpx;
+  background: rgba(244, 140, 6, 0.2);
+  border-bottom-left-radius: 12rpx;
+  border-bottom-right-radius: 12rpx;
+}
+
+.wish-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-top: 10rpx;
+}
+
+.wish-name {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: 0.5rpx;
+}
+
+.tag-default {
+  background-color: var(--bg-color);
+  color: var(--text-sub);
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.wish-reason {
+  font-size: 28rpx;
+  color: var(--text-sub);
+  padding: 24rpx;
+  background-color: var(--bg-color);
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  line-height: 1.6;
+  border: 1rpx dashed rgba(232, 93, 4, 0.1);
+}
+
+.reason-label {
+  color: var(--primary);
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.wish-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wish-user {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+}
+
+.wish-user::before {
+  content: '';
+  display: inline-block;
+  width: 12rpx;
+  height: 12rpx;
+  background: var(--primary);
+  border-radius: 50%;
+  margin-right: 12rpx;
+  opacity: 0.5;
+}
+
+/* Actions */
+.wish-actions {
+  display: flex;
+}
+
+.action-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  margin-left: 16rpx;
+  font-weight: 600;
+  transition: transform 0.1s;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.action-btn.approve {
+  background: var(--primary-gradient);
+  color: var(--white);
+  box-shadow: 0 4rpx 12rpx rgba(232, 93, 4, 0.2);
+}
+
+.action-btn.reject {
+  background-color: var(--bg-color);
+  color: var(--text-sub);
+  border: 1rpx solid rgba(0,0,0,0.05);
+}
+
+.action-btn.delete {
+  background-color: rgba(255, 77, 79, 0.08);
+  color: #ff4d4f;
+  border: 1rpx solid rgba(255, 77, 79, 0.1);
+}
+
+/* Empty State */
+.empty-hint {
+  font-size: 26rpx;
+  color: var(--text-sub);
+  margin-top: 24rpx;
+  opacity: 0.6;
+}
+
+/* Floating Add Button */
+.add-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(180rpx + env(safe-area-inset-bottom));
+  width: 110rpx;
+  height: 110rpx;
+  background: var(--primary-gradient);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 30rpx rgba(232, 93, 4, 0.4);
+  z-index: 90;
+  transition: transform 0.2s;
+}
+
+.add-btn:active {
+  transform: scale(0.9);
+}
+
+.add-btn text {
+  color: #fff;
+  font-size: 60rpx;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -8rpx;
+}
+
+/* Modal */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(55, 6, 23, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  background-color: var(--white);
+  border-radius: 32rpx;
+  z-index: 101;
+  overflow: hidden;
+  box-shadow: 0 24rpx 64rpx rgba(0, 0, 0, 0.2);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -40%) scale(0.9); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.modal-title {
+  padding: 40rpx 40rpx 20rpx;
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.modal-content {
+  padding: 40rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-sub);
+  margin-bottom: 16rpx;
+  font-weight: 600;
+}
+
+.textarea {
+  height: 180rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-footer {
+  display: flex;
+  padding: 20rpx 40rpx 40rpx;
+  gap: 20rpx;
+}
+
+.modal-footer button {
+  flex: 1;
+  margin: 0;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  border: none;
+  text-align: center;
+  padding: 0;
+}
+
+.modal-footer .btn-secondary {
+  background-color: var(--bg-color);
+  color: var(--text-sub);
+}

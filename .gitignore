@@ -1,0 +1,58 @@
+# ========== 轨迹文件夹 ==========
+轨迹/
+
+# ========== Java / Maven ==========
+**/target/
+**/*.jar
+**/*.war
+**/*.class
+**/.mvn/
+**/mvnw
+**/mvnw.cmd
+**/*.orig
+
+# ========== IDE ==========
+.idea/
+**/.idea/
+*.iml
+**/*.iml
+.vscode/
+**/.vscode/
+*.swp
+*.swo
+*~
+
+# ========== Logs ==========
+*.log
+**/logs/
+
+# ========== Database ==========
+*.sql.bak
+
+# ========== OS ==========
+.DS_Store
+**/.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ========== 小程序 ==========
+frontend-mp/node_modules/
+frontend-mp/miniprogram_npm/
+frontend-mp/project.private.config.json
+
+# ========== Node / 前端通用 ==========
+**/node_modules/
+**/.npm/
+**/dist/
+**/.cache/
+
+# ========== Docker ==========
+*.pid
+
+# ========== Env ==========
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local

@@ -1,0 +1,58 @@
+<view class="container">
+  <!-- 心愿列表 -->
+  <view class="wish-list">
+    <view class="wish-card" wx:for="{{wishes}}" wx:key="id">
+      <view class="wish-header">
+        <view class="wish-name">{{item.name}}</view>
+        <view class="wish-status tag {{item.status === 0 ? 'tag-warning' : item.status === 1 ? 'tag-success' : 'tag-default'}}">
+          {{item.status === 0 ? '待处理' : item.status === 1 ? '已添加' : '已拒绝'}}
+        </view>
+      </view>
+      <view class="wish-reason" wx:if="{{item.reason}}">
+        <text class="reason-label">想吃理由：</text>
+        <text>{{item.reason}}</text>
+      </view>
+      <view class="wish-footer">
+        <view class="wish-user">{{item.userName}} 提交</view>
+        <view class="wish-actions" wx:if="{{item.status === 0}}">
+          <block wx:if="{{isOwner}}">
+            <view class="action-btn approve" bindtap="approveWish" data-id="{{item.id}}" data-name="{{item.name}}">添加到菜单</view>
+            <view class="action-btn reject" bindtap="rejectWish" data-id="{{item.id}}">拒绝</view>
+          </block>
+          <view class="action-btn delete" wx:if="{{item.userId === userInfo.id}}" bindtap="deleteWish" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{wishes.length === 0}}">
+    <text class="empty-text">暂无心愿菜品</text>
+    <text class="empty-hint">点击下方按钮提交你想吃的菜</text>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="showAdd">
+    <text>+</text>
+  </view>
+
+  <!-- 添加弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddModal}}" bindtap="hideModal"></view>
+  <view class="modal" wx:if="{{showAddModal}}">
+    <view class="modal-title">提交心愿菜</view>
+    <view class="modal-content">
+      <view class="form-item">
+        <text class="form-label">想吃什么</text>
+        <input class="input" placeholder="请输入菜名" value="{{newWish.name}}" bindinput="inputName" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">想吃理由</text>
+        <textarea class="input textarea" placeholder="告诉家人为什么想吃（选填）" value="{{newWish.reason}}" bindinput="inputReason" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-secondary" bindtap="hideModal">取消</button>
+      <button class="btn-primary" bindtap="submitWish">提交</button>
+    </view>
+  </view>
+</view>
