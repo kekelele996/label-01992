@@ -1,0 +1,304 @@
+.container {
+  min-height: 100vh;
+  background-color: #F9FAFB;
+}
+
+.period-selector {
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.period-tabs {
+  display: flex;
+  background-color: #F3F4F6;
+  border-radius: 8rpx;
+  padding: 6rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #6B7280;
+  border-radius: 6rpx;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  background-color: #fff;
+  color: #E85D04;
+  font-weight: 500;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F3F4F6;
+  border-radius: 50%;
+}
+
+.nav-btn .icon {
+  font-size: 36rpx;
+  color: #374151;
+  line-height: 1;
+}
+
+.date-range {
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 500;
+}
+
+.loading {
+  padding: 100rpx 0;
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 28rpx;
+}
+
+.content {
+  padding: 30rpx;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.card {
+  flex: 1;
+  background: linear-gradient(135deg, #E85D04, #FFBA08);
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+}
+
+.card-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 8rpx;
+}
+
+.card-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.chart-section {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 400rpx;
+}
+
+.section {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 24rpx;
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-number {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 8rpx;
+  background-color: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #6B7280;
+  font-weight: bold;
+  margin-right: 24rpx;
+}
+
+.rank-number.top {
+  background: linear-gradient(135deg, #E85D04, #FFBA08);
+  color: #fff;
+}
+
+.rank-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #374151;
+}
+
+.rank-count {
+  font-size: 28rpx;
+  color: #E85D04;
+  font-weight: 500;
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E85D04, #FFBA08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  overflow: hidden;
+}
+
+.user-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.user-avatar text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 8rpx;
+}
+
+.user-detail {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.daily-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.daily-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F3F4F6;
+}
+
+.daily-item:last-child {
+  border-bottom: none;
+}
+
+.daily-date {
+  width: 100rpx;
+  text-align: center;
+  margin-right: 24rpx;
+}
+
+.date-day {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #E85D04;
+  line-height: 1.1;
+}
+
+.date-month {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.daily-content {
+  flex: 1;
+}
+
+.daily-count {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 12rpx;
+}
+
+.daily-dishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.dish-tag {
+  padding: 8rpx 16rpx;
+  background-color: #FEF3C7;
+  color: #92400E;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+}
+
+.empty-text {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.empty {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #9CA3AF;
+  font-size: 28rpx;
+}
