@@ -106,5 +106,10 @@ Page({
   // 跳转到点餐记录
   goToOrder() {
     wx.navigateTo({ url: '/pages/order/order' })
+  },
+
+  // 跳转到用餐统计
+  goToStatistics() {
+    wx.navigateTo({ url: '/pages/statistics/statistics' })
   }
 })
