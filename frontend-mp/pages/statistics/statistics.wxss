@@ -1,0 +1,409 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.period-switch {
+  display: flex;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.period-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx;
+  background-color: #fff;
+  font-size: 28rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.period-item.active {
+  background-color: #E85D04;
+  color: #fff;
+  font-weight: bold;
+}
+
+.date-range {
+  text-align: center;
+  color: #999;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.loading, .empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.tab-switch {
+  display: flex;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  padding: 8rpx;
+  gap: 8rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 8rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+  background-color: #f5f5f5;
+}
+
+.tab-item.active {
+  background-color: #E85D04;
+  color: #fff;
+  font-weight: bold;
+}
+
+.content-section {
+  gap: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-grid {
+  display: flex;
+  padding: 30rpx 20rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #E85D04;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 10rpx 0;
+  padding-left: 10rpx;
+}
+
+.meal-stats {
+  display: flex;
+  padding: 30rpx 20rpx;
+}
+
+.meal-stat-item {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.meal-icon {
+  font-size: 40rpx;
+}
+
+.meal-count {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #E85D04;
+}
+
+.meal-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.category-list {
+  padding: 20rpx;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-name {
+  color: #333;
+  font-size: 28rpx;
+}
+
+.category-count {
+  color: #E85D04;
+  font-weight: bold;
+}
+
+.daily-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.daily-header {
+  background: linear-gradient(135deg, #E85D04, #FF8A65);
+  padding: 24rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.daily-date {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.daily-week {
+  color: rgba(255,255,255,0.8);
+  font-size: 24rpx;
+}
+
+.daily-meal {
+  padding: 20rpx 30rpx;
+}
+
+.meal-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  gap: 20rpx;
+}
+
+.meal-row:last-child {
+  border-bottom: none;
+}
+
+.meal-tag {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.meal-tag.breakfast {
+  background-color: #FFB74D;
+}
+
+.meal-tag.lunch {
+  background-color: #FF8A65;
+}
+
+.meal-tag.dinner {
+  background-color: #E85D04;
+}
+
+.meal-dishes {
+  color: #666;
+  font-size: 26rpx;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.no-meal {
+  text-align: center;
+  padding: 30rpx;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.ranking-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  gap: 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.ranking-card:last-child {
+  border-bottom: none;
+}
+
+.rank-number {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.rank-1 {
+  background-color: #FFD700;
+}
+
+.rank-2 {
+  background-color: #C0C0C0;
+}
+
+.rank-3 {
+  background-color: #CD7F32;
+}
+
+.rank-number.rank-4,
+.rank-number.rank-5,
+.rank-number.rank-6,
+.rank-number.rank-7,
+.rank-number.rank-8,
+.rank-number.rank-9,
+.rank-number.rank-10 {
+  background-color: #e0e0e0;
+  color: #666;
+}
+
+.rank-info {
+  flex: 1;
+}
+
+.dish-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.dish-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.dish-meta .percentage {
+  color: #E85D04;
+  font-weight: bold;
+}
+
+.rank-bar {
+  width: 100rpx;
+  height: 8rpx;
+  background-color: #f0f0f0;
+  border-radius: 4rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rank-fill {
+  height: 100%;
+  background-color: #E85D04;
+  border-radius: 4rpx;
+}
+
+.member-card {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.member-card:last-child {
+  border-bottom: none;
+}
+
+.member-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.member-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #E85D04;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.member-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.member-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.member-count {
+  font-size: 24rpx;
+  color: #E85D04;
+}
+
+.member-favorites, .member-meal-type {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+
+.favorites-label, .meal-type-label {
+  color: #666;
+}
+
+.dish-tag {
+  display: inline-block;
+  background-color: #FFF3E0;
+  color: #E85D04;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin: 8rpx 8rpx 8rpx 0;
+  font-size: 24rpx;
+}
+
+.meal-type-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 10rpx;
+  color: #666;
+  font-size: 24rpx;
+}
+
+.chart-container {
+  padding: 30rpx;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 360rpx;
+}
+
+.chart-pie {
+  height: 400rpx;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 12rpx;
+}
