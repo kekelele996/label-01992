@@ -5,7 +5,8 @@
     "pages/order/order",
     "pages/wish/wish",
     "pages/mine/mine",
-    "pages/family/family"
+    "pages/family/family",
+    "pages/statistics/statistics"
   ],
   "window": {
     "backgroundTextStyle": "light",
