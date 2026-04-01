@@ -1,0 +1,201 @@
+<view class="container">
+  <!-- 周期切换 -->
+  <view class="period-switch card">
+    <view 
+      class="period-item {{periodType === 'week' ? 'active' : ''}}" 
+      data-type="week" 
+      bindtap="switchPeriod"
+    >
+      本周统计
+    </view>
+    <view 
+      class="period-item {{periodType === 'month' ? 'active' : ''}}" 
+      data-type="month" 
+      bindtap="switchPeriod"
+    >
+      本月统计
+    </view>
+  </view>
+
+  <view class="date-range" wx:if="{{dateRangeText}}">
+    <text>{{dateRangeText}}</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && !statistics}}">
+    <text>暂无统计数据</text>
+  </view>
+
+  <view wx:if="{{statistics && !loading}}">
+    <!-- Tab切换 -->
+    <view class="tab-switch card">
+      <view 
+        class="tab-item {{activeTab === 'overview' ? 'active' : ''}}" 
+        data-tab="overview" 
+        bindtap="switchTab"
+      >
+        概览
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'daily' ? 'active' : ''}}" 
+        data-tab="daily" 
+        bindtap="switchTab"
+      >
+        每日菜单
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'ranking' ? 'active' : ''}}" 
+        data-tab="ranking" 
+        bindtap="switchTab"
+      >
+        菜品排行
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'preference' ? 'active' : ''}}" 
+        data-tab="preference" 
+        bindtap="switchTab"
+      >
+        成员偏好
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'chart' ? 'active' : ''}}" 
+        data-tab="chart" 
+        bindtap="switchTab"
+      >
+        图表
+      </view>
+    </view>
+
+    <!-- 概览 -->
+    <view class="content-section" wx:if="{{activeTab === 'overview'}}">
+      <view class="stats-grid card">
+        <view class="stat-item">
+          <view class="stat-value">{{statistics.totalOrders}}</view>
+          <view class="stat-label">总点餐次数</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{statistics.totalDishes}}</view>
+          <view class="stat-label">总菜品数</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{statistics.memberCount}}</view>
+          <view class="stat-label">参与人数</view>
+        </view>
+      </view>
+
+      <view class="section-title">餐次分布</view>
+      <view class="meal-stats card">
+        <view class="meal-stat-item">
+          <text class="meal-icon">🌅</text>
+          <text class="meal-count">{{statistics.mealTypeStats.早餐 || 0}}</text>
+          <text class="meal-label">早餐</text>
+        </view>
+        <view class="meal-stat-item">
+          <text class="meal-icon">☀️</text>
+          <text class="meal-count">{{statistics.mealTypeStats.午餐 || 0}}</text>
+          <text class="meal-label">午餐</text>
+        </view>
+        <view class="meal-stat-item">
+          <text class="meal-icon">🌙</text>
+          <text class="meal-count">{{statistics.mealTypeStats.晚餐 || 0}}</text>
+          <text class="meal-label">晚餐</text>
+        </view>
+      </view>
+
+      <view class="section-title">分类统计</view>
+      <view class="category-list card" wx:if="{{statistics.categoryStats}}">
+        <view class="category-item" wx:for="{{statistics.categoryStats}}" wx:key="*this" wx:for-item="count" wx:for-index="name">
+          <text class="category-name">{{name}}</text>
+          <text class="category-count">{{count}}次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 每日菜单 -->
+    <view class="content-section" wx:if="{{activeTab === 'daily'}}">
+      <view class="daily-card card" wx:for="{{statistics.dailyStats}}" wx:key="date">
+        <view class="daily-header">
+          <text class="daily-date">{{item.date}}</text>
+          <text class="daily-week">{{item.weekDay}}</text>
+        </view>
+        <view class="daily-meal">
+          <view class="meal-row" wx:if="{{item.breakfastDishesText}}">
+            <text class="meal-tag breakfast">早餐</text>
+            <text class="meal-dishes">{{item.breakfastDishesText}}</text>
+          </view>
+          <view class="meal-row" wx:if="{{item.lunchDishesText}}">
+            <text class="meal-tag lunch">午餐</text>
+            <text class="meal-dishes">{{item.lunchDishesText}}</text>
+          </view>
+          <view class="meal-row" wx:if="{{item.dinnerDishesText}}">
+            <text class="meal-tag dinner">晚餐</text>
+            <text class="meal-dishes">{{item.dinnerDishesText}}</text>
+          </view>
+          <view class="no-meal" wx:if="{{!item.breakfastDishesText && !item.lunchDishesText && !item.dinnerDishesText}}">
+            当日无点餐记录
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 菜品排行 -->
+    <view class="content-section" wx:if="{{activeTab === 'ranking'}}">
+      <view class="ranking-card card" wx:for="{{statistics.dishRankings}}" wx:key="dishName">
+        <view class="rank-number rank-{{item.ranking}}">{{item.ranking}}</view>
+        <view class="rank-info">
+          <view class="dish-name">{{item.dishName}}</view>
+          <view class="dish-meta">
+            <text>点餐 {{item.orderCount}} 次</text>
+            <text class="percentage">占比 {{item.ratio}}%</text>
+          </view>
+        </view>
+        <view class="rank-bar">
+          <view class="rank-fill" style="width: {{item.percentage}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成员偏好 -->
+    <view class="content-section" wx:if="{{activeTab === 'preference'}}">
+      <view class="member-card card" wx:for="{{statistics.userPreferences}}" wx:key="userId">
+        <view class="member-header">
+          <view class="member-avatar">
+            <text wx:if="{{!item.avatar}}">{{item.userName[0]}}</text>
+            <image wx:else src="{{item.avatar}}" mode="aspectFill"></image>
+          </view>
+          <view class="member-info">
+            <view class="member-name">{{item.userName}}</view>
+            <view class="member-count">点餐 {{item.orderCount}} 次</view>
+          </view>
+        </view>
+        <view class="member-favorites">
+          <text class="favorites-label">最爱菜品：</text>
+          <text class="dish-tag" wx:for="{{item.favoriteDishes}}" wx:key="*this" wx:for-item="dish">{{dish}}</text>
+        </view>
+        <view class="member-meal-type">
+          <text class="meal-type-label">用餐时间偏好：</text>
+          <view class="meal-type-row">
+            <text wx:for="{{item.mealTypeDistribution}}" wx:key="*this" wx:for-item="count" wx:for-index="type">
+              {{type}}: {{count}}次
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图表 -->
+    <view class="content-section" wx:if="{{activeTab === 'chart'}}">
+      <view class="chart-container card">
+        <canvas type="2d" id="rankChart" class="chart-canvas"></canvas>
+      </view>
+      <view class="chart-container card">
+        <canvas type="2d" id="mealChart" class="chart-canvas chart-pie"></canvas>
+      </view>
+    </view>
+  </view>
+</view>
